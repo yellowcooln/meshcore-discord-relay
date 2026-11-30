@@ -115,6 +115,14 @@ See [`.env.example`](./.env.example) for all settings and the [deployment guide]
 | `RELAY_SHOW_PATH`, `RELAY_PATH_WAIT_MS` | Optional path display and collection delay. |
 | `RELAY_SHOW_SCOPE`, `RELAY_SCOPE_NAMES` | Optional scope display and public-name candidates. |
 
+For multiple broker subscriptions, put a quoted list in `.env` so `#` is not treated as a comment:
+
+```env
+MQTT_TOPIC="meshcore/BOS/#,meshcore/PVD/#"
+```
+
+Missing or blank `MQTT_TOPIC` defaults to `meshcore/#`. Duplicate filters are removed and invalid entries are skipped with a warning when valid entries remain. A nonempty list with no valid filters stops startup instead of subscribing more broadly. `MQTT_TOPIC_WHITELIST` remains an additional client-side filter.
+
 Scope display is off by default and does not change routing or filtering. Put settings in `.env`, not the channel files, and quote names containing `#`:
 
 ```env

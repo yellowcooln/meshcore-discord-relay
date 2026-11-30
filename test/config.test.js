@@ -268,7 +268,37 @@ test('MQTT_TOPIC accepts comma-separated topic filters', (t) => {
   withConfigEnv({ MQTT_TOPIC: ' meshcore/BOS/#, meshcore/PVD/#,,meshcore/#/bad, meshcore/BOS/# ' }, () => {
     assert.deepEqual(loadConfig().mqtt.topics, ['meshcore/BOS/#', 'meshcore/PVD/#']);
   });
-  withConfigEnv({ MQTT_TOPIC: 'meshcore/#/bad' }, () => {
+  for (const MQTT_TOPIC of ['', '   ']) {
+    withConfigEnv({ MQTT_TOPIC }, () => {
+      assert.deepEqual(loadConfig().mqtt.topics, ['meshcore/#']);
+    });
+  }
+});
+
+test('example .env preserves MQTT subscription wildcards', async (t) => {
+  if (skipIfMissingDeps(t)) {
+    return;
+  }
+  const { parse } = await import('dotenv');
+  const example = parse(fs.readFileSync(new URL('../.env.example', import.meta.url), 'utf8'));
+  withConfigEnv(example, () => {
     assert.deepEqual(loadConfig().mqtt.topics, ['meshcore/#']);
   });
+  const multiple = parse('MQTT_TOPIC="meshcore/BOS/#,meshcore/PVD/#"\n');
+  withConfigEnv(multiple, () => {
+    assert.deepEqual(loadConfig().mqtt.topics, ['meshcore/BOS/#', 'meshcore/PVD/#']);
+  });
 });
+
+for (const MQTT_TOPIC of ['meshcore/BOS/#/typo', 'meshcore/#/status,bad+suffix', ',', ' , , ']) {
+  test(`MQTT_TOPIC rejects a nonempty list with no valid filters: ${JSON.stringify(MQTT_TOPIC)}`, (t) => {
+    if (skipIfMissingDeps(t)) {
+      return;
+    }
+    withConfigEnv({ MQTT_TOPIC }, () => {
+      assert.throws(() => loadConfig(), {
+        message: 'MQTT_TOPIC must contain at least one valid topic filter.'
+      });
+    });
+  });
+}

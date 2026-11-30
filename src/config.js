@@ -367,8 +367,12 @@ export function loadConfig() {
 
   const mqttHost = env('MQTT_HOST', 'localhost');
   const mqttPort = envInt('MQTT_PORT', 1883);
-  const mqttTopics = normalizeTopicFilters(envList('MQTT_TOPIC'), console.warn, 'MQTT_TOPIC');
+  const mqttTopicValue = env('MQTT_TOPIC', '').trim();
+  const mqttTopics = normalizeTopicFilters(mqttTopicValue.split(','), console.warn, 'MQTT_TOPIC');
   if (mqttTopics.length === 0) {
+    if (mqttTopicValue) {
+      throw new Error('MQTT_TOPIC must contain at least one valid topic filter.');
+    }
     mqttTopics.push('meshcore/#');
   }
   const mqttTransport = env('MQTT_TRANSPORT', 'tcp').trim().toLowerCase();
