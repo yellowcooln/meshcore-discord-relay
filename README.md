@@ -103,7 +103,7 @@ See [`.env.example`](./.env.example) for all settings and the [deployment guide]
 | --- | --- |
 | `MQTT_HOST`, `MQTT_PORT`, `MQTT_TRANSPORT` | Broker address and TCP/WebSocket transport. |
 | `MQTT_USERNAME`, `MQTT_PASSWORD` | Subscriber credentials, when required. |
-| `MQTT_TOPIC` | Broker topic subscription. |
+| `MQTT_TOPIC` | Broker topic subscription; comma-separate multiple filters (e.g. `meshcore/PRB/#,meshcore/SBP/#`). |
 | `MQTT_TLS`, `MQTT_CA_CERT`, `MQTT_WS_PATH` | TLS and WebSocket connection settings. |
 | `DISCORD_DELIVERY_MODE`, `DISCORD_TOKEN` | Bot/webhook selection and bot authentication. |
 | `DISCORD_ROUTE_MODE` | `per_channel` mappings or a single `master` destination. |
@@ -114,6 +114,14 @@ See [`.env.example`](./.env.example) for all settings and the [deployment guide]
 | `RELAY_BOT_MESSAGE_MODE` | `simple` or `detailed` bot embeds. |
 | `RELAY_SHOW_PATH`, `RELAY_PATH_WAIT_MS` | Optional path display and collection delay. |
 | `RELAY_SHOW_SCOPE`, `RELAY_SCOPE_NAMES` | Optional scope display and public-name candidates. |
+
+For multiple broker subscriptions, put a quoted list in `.env` so `#` is not treated as a comment:
+
+```env
+MQTT_TOPIC="meshcore/BOS/#,meshcore/PVD/#"
+```
+
+Missing or blank `MQTT_TOPIC` defaults to `meshcore/#`. Duplicate filters are removed and invalid entries are skipped with a warning when valid entries remain. A nonempty list with no valid filters stops startup instead of subscribing more broadly. `MQTT_TOPIC_WHITELIST` remains an additional client-side filter.
 
 Scope display is off by default and does not change routing or filtering. Put settings in `.env`, not the channel files, and quote names containing `#`:
 

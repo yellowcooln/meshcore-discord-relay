@@ -44,10 +44,18 @@ Edit `.env` and set the shared settings first (these apply to both modes):
 - `MQTT_HOST`
 - `MQTT_PORT`
 - `MQTT_USERNAME` / `MQTT_PASSWORD` (if required)
-- `MQTT_TOPIC` (for example `meshcore/BOS/#`)
+- `MQTT_TOPIC` (for example `meshcore/BOS/#`, or comma-separated `meshcore/BOS/#,meshcore/PVD/#` for multiple regions)
 - `MQTT_TRANSPORT` (`tcp` or `websockets`)
 - `MQTT_TLS` (`true` if your broker uses TLS)
 - `DISCORD_ROUTE_MODE` (`per_channel` or `master`)
+
+Quote `MQTT_TOPIC` values containing `#` in `.env`, including single-filter values. For example:
+
+```env
+MQTT_TOPIC="meshcore/BOS/#,meshcore/PVD/#"
+```
+
+Filters are trimmed and deduplicated. Invalid entries are skipped with a warning when at least one valid filter remains. A missing or blank value defaults to `meshcore/#`; a nonempty list with no valid filters stops startup before connecting to the broker. `MQTT_TOPIC_WHITELIST` still applies in addition to these subscriptions.
 
 MQTT host tips:
 
@@ -278,7 +286,7 @@ docker compose down
 - `MQTT_PORT`: MQTT broker port.
 - `MQTT_USERNAME`: MQTT username (optional).
 - `MQTT_PASSWORD`: MQTT password (optional).
-- `MQTT_TOPIC`: MQTT topic subscription (for example `meshcore/#` or `meshcore/BOS/#`).
+- `MQTT_TOPIC`: MQTT topic subscription (for example `meshcore/#` or `meshcore/BOS/#`). Quote values containing `#` in `.env`: `MQTT_TOPIC="meshcore/BOS/#,meshcore/PVD/#"` subscribes to two regions. Invalid filters are skipped with a warning when valid entries remain. Missing or blank values default to `meshcore/#`; a nonempty list with no valid filters stops startup without connecting to the broker.
 - `MQTT_TLS`: Set `true` for TLS (`mqtts`/`wss`), else `false`.
 - `MQTT_TLS_INSECURE`: Set `true` to skip TLS cert verification (not recommended outside testing).
 - `MQTT_CA_CERT`: Optional CA certificate path for TLS validation.
