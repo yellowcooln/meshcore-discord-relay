@@ -1,13 +1,16 @@
 # Changelog
 
-## Unreleased
+## v1.5.0 - multi-topic MQTT subscriptions and dependency updates
 
+- Added comma-separated `MQTT_TOPIC` subscriptions so the broker can send only the selected regions, contributed by [matkam](https://github.com/matkam) in [#36](https://github.com/yellowcooln/meshcore-discord-relay/pull/36).
+- Topic filters are trimmed and deduplicated. Invalid entries are skipped with a warning when valid filters remain; a nonempty list with no valid filters stops startup before connecting to the broker. Missing or blank values retain the `meshcore/#` default, and `MQTT_TOPIC_WHITELIST` remains an additional client-side filter.
+- Quoted example `.env` topic values so `#` wildcards are preserved when running directly with Node.js, and documented multi-region subscription setup.
 - Updated `mqtt` from `5.16.1` to `5.17.0`, including secure-transport handling and malformed-packet connection fixes. Malformed packets now close the MQTT connection before reconnecting.
 - Updated transitive `ws` from `8.22.0` to `8.23.1`, including the automatic-Pong memory-exhaustion fix and WebSocket parsing/redirect corrections.
 - Updated `dotenv` from `18.0.9` to `18.0.10` via Dependabot (#37).
 - Refreshed compatible transitive dependencies, including `ip-address` (`10.7.7`), `socks` (`2.8.11`), Discord API types, Node.js type declarations, Babel runtime, string decoding, TypeScript helpers, and worker timers. Kept upstream dependency constraints and the supported Node.js 24 runtime.
-- `MQTT_TOPIC` now accepts a comma-separated list of topic filters (e.g. `meshcore/BOS/#,meshcore/PVD/#`), subscribing to each so the broker only sends the selected regions. Invalid filters are skipped with a warning when valid entries remain; a nonempty list with no valid filters stops startup instead of broadening the subscription. Missing or blank values retain the `meshcore/#` default.
-- Quoted example `.env` topic values so `#` wildcards are preserved when running directly with Node.js.
+- Refreshed the README and deployment guide with prebuilt-image setup, configuration, development, and update instructions.
+- Changed the project license to `GPL-3.0-only` and updated license documentation and package metadata.
 
 ## v1.4.9 - scope display and Discord dependency update
 
