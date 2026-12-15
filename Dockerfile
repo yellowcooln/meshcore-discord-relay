@@ -1,9 +1,14 @@
 FROM node:24-alpine
 
+RUN apk upgrade --no-cache
+
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+# Only Node is needed at runtime. Don't ship npm's bundled dependencies.
+RUN npm ci --omit=dev \
+    && rm -rf /root/.npm /usr/local/lib/node_modules/npm \
+    && rm -f /usr/local/bin/npm /usr/local/bin/npx
 
 COPY src ./src
 COPY .env.example ./
