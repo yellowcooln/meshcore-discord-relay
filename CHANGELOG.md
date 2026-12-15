@@ -1,8 +1,12 @@
 # Changelog
 
-## v1.5.1 - YAML parser update
+## v1.5.1 - MQTT, WebSocket and HTTP security updates
 
-- Updated `js-yaml` from `5.5.0` to `5.5.1` via Dependabot ([#39](https://github.com/yellowcooln/meshcore-discord-relay/pull/39)). The parser now rejects stray content on the same line as the YAML document end marker (`...`) in channel and webhook configuration files.
+- Updated [`mqtt` from `5.17.0` to `5.18.0`](https://github.com/mqttjs/MQTT.js/releases/tag/v5.18.0) to fix handling of oversized fields, malformed MQTT 5 connection acknowledgments and rejected QoS 1 messages.
+- Updated [`ws` from `8.23.1` to `8.23.2`](https://github.com/websockets/ws/releases/tag/8.23.2) to fix two denial-of-service issues in WebSocket frame handling.
+- Updated [`undici` from `6.29.1` to `6.29.2`](https://github.com/nodejs/undici/releases/tag/v6.29.2) for fixes to response parsing, TLS verification and proxy credential handling in the HTTP client used by Discord.js.
+- Updated `js-yaml` from `5.5.0` to `5.6.0`, including the parser fixes from [#39](https://github.com/yellowcooln/meshcore-discord-relay/pull/39). Channel and webhook YAML files now reject stray content on the same line as the document end marker (`...`).
+- Refreshed `@babel/runtime` to `7.29.20`, `@types/node` to `26.6.12` and `discord-api-types` to `0.38.64`.
 
 ## v1.5.0 - multi-topic MQTT subscriptions and dependency updates
 
