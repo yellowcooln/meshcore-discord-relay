@@ -169,7 +169,7 @@ A plain `docker compose restart` does not reload Compose environment-file values
 
 ## Development
 
-Use Node.js 24 or newer. Install the locked dependencies and run the tests:
+Use Node.js 24 or newer in a source checkout. The production image runs Node directly and does not include npm or npx. To install the locked dependencies and run the tests locally:
 
 ```bash
 npm ci

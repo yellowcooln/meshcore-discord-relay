@@ -7,6 +7,7 @@
 - Updated [`undici` from `6.29.1` to `6.29.2`](https://github.com/nodejs/undici/releases/tag/v6.29.2) for fixes to response parsing, TLS verification and proxy credential handling in the HTTP client used by Discord.js.
 - Updated `js-yaml` from `5.5.0` to `5.6.0`, including the parser fixes from [#39](https://github.com/yellowcooln/meshcore-discord-relay/pull/39). Channel and webhook YAML files now reject stray content on the same line as the document end marker (`...`).
 - Refreshed `@babel/runtime` to `7.29.20`, `@types/node` to `26.6.12` and `discord-api-types` to `0.38.64`.
+- Docker builds now apply Alpine package updates and remove npm and npx after installing the relay. Image publishing pulls a fresh Node.js 24 base and reruns the package upgrades on every build.
 
 ## v1.5.0 - multi-topic MQTT subscriptions and dependency updates
 
