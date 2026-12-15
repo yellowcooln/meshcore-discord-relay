@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.5.1 - YAML parser update
+
+- Updated `js-yaml` from `5.5.0` to `5.5.1` via Dependabot ([#39](https://github.com/yellowcooln/meshcore-discord-relay/pull/39)). The parser now rejects stray content on the same line as the YAML document end marker (`...`) in channel and webhook configuration files.
+
 ## v1.5.0 - multi-topic MQTT subscriptions and dependency updates
 
 - Added comma-separated `MQTT_TOPIC` subscriptions so the broker can send only the selected regions, contributed by [matkam](https://github.com/matkam) in [#36](https://github.com/yellowcooln/meshcore-discord-relay/pull/36).
